@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-11-27 19:57:31",
+  "run_time": "2026-11-28 18:58:09",
   "first_run_date": "2026-11-10",
-  "days_with_success": 18,
+  "days_with_success": 19,
   "open": 4164,
-  "new_today": 15,
-  "removed_today": 18,
+  "new_today": 4,
+  "removed_today": 5,
   "sources": [
     {
       "name": "greenhouse-stripe",
       "ok": true,
-      "count": 769
+      "count": 771
     },
     {
       "name": "greenhouse-robinhood",
       "ok": true,
-      "count": 161
+      "count": 162
     },
     {
       "name": "greenhouse-coinbase",
@@ -34,7 +34,7 @@
     {
       "name": "greenhouse-databricks",
       "ok": true,
-      "count": 889
+      "count": 888
     },
     {
       "name": "greenhouse-sofi",
@@ -54,12 +54,12 @@
     {
       "name": "greenhouse-toast",
       "ok": true,
-      "count": 299
+      "count": 298
     },
     {
       "name": "greenhouse-gusto",
       "ok": true,
-      "count": 86
+      "count": 85
     },
     {
       "name": "lever-palantir",
