@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/ekschallenberg/Pacheco.com/actions/workflows/tests.yml/badge.svg)](https://github.com/ekschallenberg/Pacheco.com/actions/workflows/tests.yml)
 
-A tool that watches the job market once a day. A GitHub Actions workflow pulls the open positions from 16 employers' public job boards, compares them with the day before, records what is new and what is gone, opens a GitHub Issue for the day, and publishes the result as an installable GitHub Pages site.
+A tool that watches the job market once a day. A GitHub Actions workflow pulls the open positions from 17 employers' public job boards, compares them with the day before, records what is new and what is gone, opens a GitHub Issue for the day, and publishes the result as an installable GitHub Pages site.
 
 **Role watched:** financial analyst (FP&A, data/BI, credit, treasury and related analyst roles). Every posting the boards return is kept; the role only marks postings with `in_role`.
 
@@ -23,6 +23,7 @@ Every board returns JSON to a request with no login. No board has more than 5,00
 | greenhouse-block | Block | Greenhouse |
 | greenhouse-toast | Toast | Greenhouse |
 | greenhouse-gusto | Gusto | Greenhouse |
+| greenhouse-betterment | Betterment | Greenhouse |
 | lever-palantir | Palantir | Lever |
 | lever-spotify | Spotify | Lever |
 | ashby-ramp | Ramp | Ashby |

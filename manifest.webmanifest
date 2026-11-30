@@ -1,7 +1,7 @@
 {
   "name": "Job Watcher",
   "short_name": "Job Watcher",
-  "description": "Daily snapshot of open financial analyst roles at 16 employers.",
+  "description": "Daily snapshot of open financial analyst roles at 17 employers.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
