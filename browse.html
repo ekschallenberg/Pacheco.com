@@ -28,8 +28,11 @@
 <script src="assets/app.js"></script>
 <script>
 (async () => {
-  const { loadHistory, esc, dayNum } = JW;
+  const { loadHistory, loadDetails, esc, dayNum } = JW;
   let rows, allRows;
+  const details = await loadDetails();  // salary, degree, language, experience per posting
+  const FACTS = [["salary", "Salary"], ["degree", "Degree"], ["language", "Language"], ["experience", "Experience"]];
+  const facts = id => `<dl class="facts">` + FACTS.map(([k, l]) => { const v = (details[id] || {})[k]; return `<div><dt>${l}: </dt><dd${v ? "" : ' class="nl"'}>${v ? esc(v) : "Not Listed"}</dd></div>`; }).join("") + `</dl>`;
   try { allRows = await loadHistory(); rows = allRows.filter(r => r.status === "open"); }
   catch (e) { document.getElementById("list").innerHTML = '<div class="notice">No data yet. Come back after the first pipeline run.</div>'; return; }
   const lastRun = rows.reduce((m, r) => r.last_seen > m ? r.last_seen : m, "");
@@ -55,7 +58,8 @@
     $("count").textContent = `${out.length.toLocaleString("en-US")} posting${out.length === 1 ? "" : "s"}`;
     $("list").innerHTML = out.length ? `<ul class="postings">` + out.slice(0, shown).map(r => `<li><button class="star ${stars.has(r.posting_id) ? "on" : ""}" data-id="${esc(r.posting_id)}" aria-label="Save to shortlist" aria-pressed="${stars.has(r.posting_id)}">${stars.has(r.posting_id) ? "★" : "☆"}</button>
       <div class="main"><div class="title">${esc(r.title || "(untitled)")}</div><div class="small muted">${esc(r.employer)} · ${esc(r.location || "no location")}${r.department ? " · " + esc(r.department) : ""}</div>
-      <div class="small muted">First seen ${r.first_seen}${r.first_run ? " (already open)" : ""} · ${r.status === "removed" ? '<span class="pill">Removed ' + r.removed_date + "</span>" : r.daysOpen + " day" + (r.daysOpen === 1 ? "" : "s") + " open"}</div></div>
+      <div class="small muted">First seen ${r.first_seen}${r.first_run ? " (already open)" : ""} · ${r.status === "removed" ? '<span class="pill">Removed ' + r.removed_date + "</span>" : r.daysOpen + " day" + (r.daysOpen === 1 ? "" : "s") + " open"}</div>
+      ${facts(r.posting_id)}</div>
       <a class="apply" href="${esc(r.url)}" target="_blank" rel="noopener">Apply</a></li>`).join("") + `</ul>` : `<div class="empty">${view === "short" ? "Your shortlist is empty. Tap ☆ on a posting to save it here." : "No postings match." + (view === "role" ? " Try “All postings”." : "")}</div>`;
     $("more").hidden = out.length <= shown;
   }

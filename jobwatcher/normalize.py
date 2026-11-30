@@ -67,6 +67,18 @@ def _ashby(source, raw):
 _CONVERTERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby}
 
 
+_JOB_LISTS = {
+    "greenhouse": lambda raw: raw.get("jobs", []),
+    "lever": lambda raw: raw,
+    "ashby": lambda raw: raw.get("jobs", []),
+}
+
+
+def raw_jobs(source, raw) -> dict:
+    """{posting_id: the source's own JSON object for that posting}, for reading descriptions."""
+    return {f"{source.name}:{job['id']}": job for job in _JOB_LISTS[source.ats](raw)}
+
+
 def normalize(source, raw) -> list:
     """All postings the source returned, as dicts with the common COLUMNS."""
     return list(_CONVERTERS[source.ats](source, raw))

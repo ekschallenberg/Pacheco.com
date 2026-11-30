@@ -6,12 +6,29 @@ h1,h2,.brand,.card .num,.circle .num{font-family:"Montserrat","Roboto",system-ui
 a{color:var(--teal-dark)}
 
 /* navigation + hero (hero sits behind the nav like the reference) */
-nav.top{display:flex;align-items:center;gap:6px;padding:0 5%;background:var(--navy-dark);flex-wrap:wrap;position:sticky;top:0;z-index:5}
-nav.top .brand{font-weight:800;letter-spacing:.14em;font-size:.95rem;margin-right:22px;padding:14px 0;color:#fff;text-decoration:none;text-transform:uppercase;line-height:1.1}
-nav.top .brand small{display:block;font-size:.6rem;letter-spacing:.3em;color:#9fd8d0;font-weight:600;font-style:italic}
-nav.top a.link{padding:6px 14px;margin:8px 0;color:#d7e6ea;text-decoration:none;border-radius:99px;font-size:.88rem}
-nav.top a.link:hover{color:#fff}
-nav.top a.link[aria-current=page]{background:var(--teal);color:#fff;font-weight:600}
+.site-header{background:var(--navy-dark);position:sticky;top:0;z-index:5}
+.navrow{display:flex;align-items:center;gap:6px;padding:0 5%;flex-wrap:wrap}
+.navrow .brand{font-weight:800;letter-spacing:.14em;font-size:.95rem;margin-right:22px;padding:14px 0;color:#fff;text-decoration:none;text-transform:uppercase;line-height:1.1}
+.navrow .brand small{display:block;font-size:.6rem;letter-spacing:.3em;color:#9fd8d0;font-weight:600;font-style:italic}
+.navrow a.link{padding:6px 14px;margin:8px 0;color:#d7e6ea;text-decoration:none;border-radius:99px;font-size:.88rem}
+.navrow a.link:hover{color:#fff}
+.navrow a.link[aria-current=page]{background:var(--teal);color:#fff;font-weight:600}
+
+/* new-postings ticker: its own row under the page buttons, so it never covers them */
+.ticker{display:flex;align-items:stretch;background:var(--teal);color:#fff;font-size:.86rem;border-top:1px solid rgba(255,255,255,.18)}
+.ticker[hidden]{display:none}
+.tick-label{flex:none;padding:7px 14px;background:var(--navy);font-weight:700;font-family:"Montserrat",sans-serif;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center}
+.tick-window{flex:1;min-width:0;overflow:hidden;position:relative}
+.tick-track{display:flex;width:max-content;animation:tick var(--tick-seconds,40s) linear infinite}
+.ticker:hover .tick-track,.ticker:focus-within .tick-track{animation-play-state:paused}
+.tick-set{display:flex;flex:none}
+.tick{color:#fff;text-decoration:none;white-space:nowrap;padding:7px 22px;display:inline-block}
+a.tick:hover{text-decoration:underline}
+a.tick::before{content:"●";font-size:.55rem;margin-right:9px;vertical-align:middle;color:#bdeee6}
+.tick b{font-weight:700;margin-right:4px}.tick span{opacity:.82;margin-left:8px}.tick span::before{content:"· "}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick-track{animation:none}.tick-window{overflow-x:auto}.tick-set[aria-hidden]{display:none}}
+
 .hero{background:linear-gradient(rgba(36,73,90,.88),rgba(28,57,70,.92)),radial-gradient(circle at 18% 30%,#3d7487 0,transparent 45%),radial-gradient(circle at 85% 70%,#2a9d8f 0,transparent 40%),var(--navy);background-blend-mode:normal;color:#fff;text-align:center;padding:54px 5% 62px}
 .hero h1{margin:0 0 10px;font-size:clamp(1.9rem,5vw,2.9rem);font-weight:700}
 .hero p{margin:0 auto;max-width:640px;color:#d7e6ea}
@@ -46,6 +63,10 @@ ul.postings .main{flex:1;min-width:0}.title{font-weight:600;color:var(--navy)}
 .apply{white-space:nowrap;background:var(--teal);color:#fff;padding:7px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.88rem}
 .apply:hover{background:var(--teal-dark)}
 
+/* posting highlights */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 18px;margin-top:6px;font-size:.84rem}
+.facts div{min-width:0}.facts dt{display:inline;color:var(--muted);font-weight:500}.facts dd{display:inline;margin:0;color:var(--navy);font-weight:600}
+.facts dd.nl{color:var(--muted);font-weight:400;font-style:italic}
 /* browse controls */
 .toolbar{display:flex;justify-content:center;margin:26px 0 8px}
 .seg{display:inline-flex;border-radius:99px;overflow:hidden;box-shadow:var(--shadow);background:#fff;flex-wrap:wrap}

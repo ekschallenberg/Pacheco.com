@@ -1,7 +1,7 @@
 """The daily run:  python -m jobwatcher.pipeline
 
 1. fetch every source and save data/raw/<date>/<source>.json.gz (a failing source writes nothing)
-2. rebuild data/history.csv from the raw files   3. write data/status.json
+2. rebuild data/history.csv and data/details.json from the raw files   3. write data/status.json
 4. open the day's GitHub Issue (when GITHUB_TOKEN is set)
 The workflow then commits data/.
 """
@@ -13,13 +13,14 @@ import sys
 from datetime import datetime, timezone
 
 from . import issues
-from .build import build_rows, raw_path, write_history
+from .build import build_details, build_rows, raw_path, write_history
+from .details import write_details
 from .paths import RAW
 from .sources import SOURCES, fetch
 from .status import build_status, write_status
 
 
-def run(now=None, sources=SOURCES, fetcher=fetch, raw_dir=RAW, history_path=None, status_path=None, publish=None):
+def run(now=None, sources=SOURCES, fetcher=fetch, raw_dir=RAW, history_path=None, status_path=None, publish=None, details_path=None):
     now = now or datetime.now(timezone.utc)
     date = now.strftime("%Y-%m-%d")
     run_time = now.strftime("%Y-%m-%d %H:%M:%S")
@@ -43,6 +44,7 @@ def run(now=None, sources=SOURCES, fetcher=fetch, raw_dir=RAW, history_path=None
     rows = build_rows(raw_dir, by_name)
     kwargs = {} if history_path is None else {"path": history_path}
     write_history(rows, **kwargs)
+    write_details(build_details(raw_dir, by_name), **({} if details_path is None else {"path": details_path}))
     status = build_status(rows, run_time, raw_dir, sources)
     write_status(status, **({} if status_path is None else {"path": status_path}))
 

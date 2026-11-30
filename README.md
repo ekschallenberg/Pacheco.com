@@ -55,21 +55,23 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 | `jobwatcher/sources.py` | The watch list, each source's ATS and URL, and the fetch function |
 | `jobwatcher/normalize.py` | Converts each ATS's JSON to the common columns |
 | `jobwatcher/role.py` | The title rule |
-| `jobwatcher/build.py` | Builds `data/history.csv` from the raw files (first seen, last seen, removed, reopened) |
+| `jobwatcher/details.py` | Reads salary, degree, language and experience from each posting's description and writes `data/details.json` |
+| `jobwatcher/build.py` | Builds `data/history.csv` and `data/details.json` from the raw files (first seen, last seen, removed, reopened) |
 | `jobwatcher/status.py` | Builds `data/status.json` |
 | `jobwatcher/issues.py` | Opens/updates the daily GitHub Issue and closes older ones |
 | `jobwatcher/pipeline.py` | The daily run |
 | `jobwatcher/paths.py` | Fixed data paths |
-| `tests/` | pytest suite: conversion per source, title rule, first/last-seen and removed logic, pipeline and status |
+| `tests/` | pytest suite: conversion per source, title rule, first/last-seen and removed logic, posting highlights, pipeline and status |
 | `.github/workflows/daily.yml` | Runs the pipeline once a day and commits the data |
 | `.github/workflows/tests.yml` | Runs pytest on every push |
 | `data/raw/<date>/<source>.json.gz` | What each source returned, compressed |
 | `data/history.csv` | One row per posting |
+| `data/details.json` | Posting highlights (salary, degree, language, experience) read from the descriptions |
 | `data/status.json` | Describes the latest run |
 | `index.html` | Today page: last run, source status, four counts, new and removed postings |
 | `browse.html` | Browse page: role/all switch, employer/location/days-open filters, title search, sort, apply links, starred shortlist saved in the browser |
 | `market.html` | Market page: six sections, each computed in the browser from the history file |
-| `assets/app.js` | Shared navigation, data loading, CSV parsing, service worker registration |
+| `assets/app.js` | Shared navigation, the new-postings ticker, data loading, CSV parsing, service worker registration |
 | `assets/market.js` | The Market calculations |
 | `assets/charts.js` | Inline SVG charts |
 | `assets/style.css` | Shared fonts and colors |
@@ -77,9 +79,16 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 | `manifest.webmanifest`, `sw.js` | Make the site installable and usable offline (last loaded data) |
 | `requirements.txt` | `requests`, `pytest` |
 
+## Ticker and posting highlights
+
+- **Ticker:** a scrolling row under the page buttons on every page lists postings first seen in the last 7 days (newest first, first-run postings excluded). It pauses on hover and stops moving for visitors who prefer reduced motion.
+- **Highlights:** each posting on the Browse page shows Salary, Degree, Language and Experience under the first-seen line. They are read from the description the job board returned (Greenhouse is requested with `content=true` so descriptions are included); Lever and Ashby pay fields are used first when present. An item the board does not state shows **Not Listed**. Salary is a pay range or hourly/annual pay (bonuses, relocation and funding amounts are ignored); degree is the level and field named; language needs a fluency cue; experience is years of work experience with the field when stated. The rules are in `jobwatcher/details.py` and are rebuilt from the raw files by `python -m jobwatcher.build`.
+
 ## Data files
 
 `data/history.csv` columns: `posting_id, source, source_id, employer, title, location, department, posted_date, url, in_role, first_run, first_seen, last_seen, status, removed_date`. Dates are UTC `YYYY-MM-DD`; a column a source does not provide (`posted_date`, `department`) is empty. `first_run` is `true` for a posting listed in its source's first raw file, so its real start date is unknown.
+
+`data/details.json` maps `posting_id` to `{salary, degree, language, experience}`; a missing posting or key means Not Listed.
 
 `data/status.json` keys: `run_time`, `first_run_date`, `days_with_success`, `open`, `new_today`, `removed_today`, `sources` (each with `name`, `ok`, `count`).
 
