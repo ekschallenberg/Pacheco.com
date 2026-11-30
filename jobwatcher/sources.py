@@ -16,7 +16,7 @@ class Source:
     @property
     def url(self) -> str:
         if self.ats == "greenhouse":
-            return f"https://boards-api.greenhouse.io/v1/boards/{self.token}/jobs"
+            return f"https://boards-api.greenhouse.io/v1/boards/{self.token}/jobs?content=true"  # content=true adds descriptions
         if self.ats == "lever":
             return f"https://api.lever.co/v0/postings/{self.token}?mode=json"
         if self.ats == "ashby":

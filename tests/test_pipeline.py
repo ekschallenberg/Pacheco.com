@@ -11,7 +11,8 @@ SOURCES = [GH, LV]
 
 def go(raw_dir, tmp_path, day, fetcher):
     now = datetime(2026, 2, day, 9, 30, tzinfo=timezone.utc)
-    return run(now, SOURCES, fetcher, raw_dir, tmp_path / "history.csv", tmp_path / "status.json", publish=False)
+    return run(now, SOURCES, fetcher, raw_dir, tmp_path / "history.csv", tmp_path / "status.json", publish=False,
+               details_path=tmp_path / "details.json")
 
 
 def test_failed_source_writes_no_raw_file_and_run_survives(raw_dir, tmp_path):

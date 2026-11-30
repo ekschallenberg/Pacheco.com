@@ -10,7 +10,8 @@ import json
 import sys
 from pathlib import Path
 
-from .normalize import normalize
+from .details import DETAILS, extract, write_details
+from .normalize import normalize, raw_jobs
 from .paths import HISTORY, RAW
 from .role import in_role
 from .sources import SOURCES, SOURCES_BY_NAME
@@ -88,6 +89,29 @@ def build_rows(raw_dir=RAW, sources_by_name=None) -> list:
     return out
 
 
+def build_details(raw_dir=RAW, sources_by_name=None) -> dict:
+    """{posting_id: highlights} read from each posting's most recent raw appearance."""
+    sources_by_name = sources_by_name or SOURCES_BY_NAME
+    last = {}  # posting_id -> (ats, the board's JSON for the posting on the last day it was listed)
+    for date, names in list_raw(raw_dir).items():
+        for name in names:
+            if name not in sources_by_name:
+                continue
+            try:
+                jobs = raw_jobs(sources_by_name[name], read_raw(raw_dir, date, name))
+            except Exception:
+                continue
+            for pid, job in jobs.items():
+                last[pid] = (sources_by_name[name].ats, job)
+    details = {}
+    for pid in sorted(last):
+        ats, job = last[pid]
+        found = extract(ats, job)
+        if found:
+            details[pid] = found
+    return details
+
+
 def write_history(rows, path=HISTORY) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,6 +130,9 @@ def main() -> None:
     rows = build_rows()
     write_history(rows)
     print(f"wrote {len(rows)} rows to {HISTORY}")
+    details = build_details()
+    write_details(details)
+    print(f"wrote highlights for {len(details)} postings to {DETAILS}")
 
 
 if __name__ == "__main__":
