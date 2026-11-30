@@ -84,6 +84,10 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 - **Ticker:** a scrolling row under the page buttons on every page lists postings first seen in the last 7 days (newest first, first-run postings excluded). It pauses on hover and stops moving for visitors who prefer reduced motion.
 - **Highlights:** each posting on the Browse page shows Salary, Degree, Language and Experience under the first-seen line. They are read from the description the job board returned (Greenhouse is requested with `content=true` so descriptions are included); Lever and Ashby pay fields are used first when present. An item the board does not state shows **Not Listed**. Salary is a pay range or hourly/annual pay (bonuses, relocation and funding amounts are ignored); degree is the level and field named; language needs a fluency cue; experience is years of work experience with the field when stated. The rules are in `jobwatcher/details.py` and are rebuilt from the raw files by `python -m jobwatcher.build`.
 
+## Shortlist import and export
+
+The shortlist is stored in the browser. On the Browse page, **Import or Export Shortlist** accepts a code (`JW1:` followed by base64 of a JSON list of posting IDs) to star those postings, and **Copy My Shortlist Code** copies the current shortlist as a code so it can be moved to another browser. Postings in a code that are no longer in the history file are skipped and counted. A code contains only posting IDs.
+
 ## Data files
 
 `data/history.csv` columns: `posting_id, source, source_id, employer, title, location, department, posted_date, url, in_role, first_run, first_seen, last_seen, status, removed_date`. Dates are UTC `YYYY-MM-DD`; a column a source does not provide (`posted_date`, `department`) is empty. `first_run` is `true` for a posting listed in its source's first raw file, so its real start date is unknown.

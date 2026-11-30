@@ -12,6 +12,13 @@
 <div class="toolbar">
 <div class="seg" role="group" aria-label="Scope"><button id="scopeRole" aria-pressed="true">My Role</button><button id="scopeAll" aria-pressed="false">All Postings</button><button id="scopeShort" aria-pressed="false">★ Shortlist (<span id="shortN">0</span>)</button></div>
 </div>
+<details class="share" id="share">
+  <summary>Import or Export Shortlist</summary>
+  <p class="small muted">Paste a shortlist code to star those postings in this browser, or copy your own code to move your shortlist to another browser or device. A code holds only posting IDs, nothing else.</p>
+  <textarea id="code" rows="3" placeholder="Paste a shortlist code (it starts with JW1:)" aria-label="Shortlist code"></textarea>
+  <div class="actions"><button class="btn" id="importBtn" type="button">Import</button><button class="btn ghost" id="exportBtn" type="button">Copy My Shortlist Code</button></div>
+  <p id="shareMsg" class="small" role="status" aria-live="polite"></p>
+</details>
 <div class="filters">
   <div class="pair">
     <label>Search Titles<input id="q" type="search" placeholder="e.g. FP&amp;A"></label>
@@ -69,10 +76,37 @@
   });
   ["q", "emp", "loc", "days", "sort"].forEach(id => $(id).addEventListener("input", () => { shown = 100; render(); }));
   $("more").addEventListener("click", () => { shown += 100; render(); });
+  // ---- import / export: a code is "JW1:" + base64 of a JSON list of posting IDs
+  const known = new Set(allRows.map(r => r.posting_id));
+  const say = (msg, bad) => { const m = $("shareMsg"); m.textContent = msg; m.style.color = bad ? "var(--bad)" : "var(--teal-dark)"; };
+  const makeCode = () => "JW1:" + btoa(JSON.stringify([...stars].sort()));
+  function readCode(text) {
+    const t = String(text).replace(/\s+/g, "");
+    if (!t.startsWith("JW1:")) throw new Error("That code does not start with JW1:");
+    let ids;
+    try { ids = JSON.parse(atob(t.slice(4))); } catch (e) { throw new Error("That code could not be read. Copy it again in full."); }
+    if (!Array.isArray(ids) || ids.length > 500 || !ids.every(i => typeof i === "string" && /^[a-z]+-[\w-]+:[\w-]+$/.test(i))) throw new Error("That code does not look like a shortlist.");
+    return ids;
+  }
+  $("importBtn").addEventListener("click", () => {
+    try {
+      const ids = readCode($("code").value), found = ids.filter(i => known.has(i)), before = stars.size;
+      found.forEach(i => stars.add(i)); save(stars);
+      const gone = ids.length - found.length;
+      say(`Added ${stars.size - before} new posting${stars.size - before === 1 ? "" : "s"} to your shortlist (${found.length} of ${ids.length} found${gone ? `; ${gone} no longer listed` : ""}).`);
+      $("code").value = ""; setView("short");
+    } catch (e) { say(e.message, true); }
+  });
+  $("exportBtn").addEventListener("click", async () => {
+    if (!stars.size) { say("Your shortlist is empty, so there is nothing to copy yet.", true); return; }
+    const code = makeCode();
+    try { await navigator.clipboard.writeText(code); say(`Copied a code for ${stars.size} posting${stars.size === 1 ? "" : "s"}.`); }
+    catch (e) { $("code").value = code; $("code").select(); say("Copy the code from the box above."); }
+  });
+
   const tabs = [["scopeRole", "role"], ["scopeAll", "all"], ["scopeShort", "short"]];
-  tabs.forEach(([id, v]) => $(id).addEventListener("click", () => {
-    view = v; tabs.forEach(([i, w]) => $(i).setAttribute("aria-pressed", w === v)); shown = 100; render();
-  }));
+  function setView(v) { view = v; tabs.forEach(([i, w]) => $(i).setAttribute("aria-pressed", w === v)); shown = 100; render(); }
+  tabs.forEach(([id, v]) => $(id).addEventListener("click", () => setView(v)));
   render();
 })();
 </script>
