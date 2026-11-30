@@ -10,7 +10,7 @@
 <header class="hero"><h1>Browse Open Postings</h1><p>Search the open roles at all 17 employers. Days open counts from the first-seen date; for postings that were already open when watching began, it is a minimum.</p></header>
 <main>
 <div class="toolbar">
-<div class="seg" role="group" aria-label="Scope"><button id="scopeRole" aria-pressed="true">My Role</button><button id="scopeAll" aria-pressed="false">All Postings</button><button id="scopeShort" aria-pressed="false">★ Shortlist (<span id="shortN">0</span>)</button></div>
+<div class="seg" role="group" aria-label="Scope"><button id="scopeRole" aria-pressed="true">My Role</button><button id="scopeAll" aria-pressed="false">All Postings</button><button id="scopeMatch" aria-pressed="false">Matches My Preferences (<span id="matchN">0</span>)</button><button id="scopeShort" aria-pressed="false">★ Shortlist (<span id="shortN">0</span>)</button></div>
 </div>
 <details class="share" id="share">
   <summary>Import or Export Shortlist</summary>
@@ -33,6 +33,7 @@
 <p style="text-align:center"><button class="btn" id="more" hidden>Show More</button></p>
 </main>
 <script src="assets/app.js"></script>
+<script src="assets/preferences.js"></script>
 <script>
 (async () => {
   const { loadHistory, loadDetails, esc, dayNum } = JW;
@@ -49,7 +50,10 @@
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) {} };
   const stars = load();
   const $ = id => document.getElementById(id);
-  let view = "role", shown = 100;  // view: role | all | short
+  let view = "role", shown = 100;  // view: role | all | match | short
+  // "Matches My Preferences" is worked out here from the history and details files, so it updates with every daily run
+  rows.forEach(r => { r.pref = JWPrefs.matches(r, details[r.posting_id]); });
+  $("matchN").textContent = rows.filter(r => r.pref.ok).length.toLocaleString("en-US");
   $("emp").innerHTML += [...new Set(rows.map(r => r.employer))].sort().map(e => `<option>${esc(e)}</option>`).join("");
   $("locs").innerHTML = [...new Set(rows.map(r => r.location).filter(Boolean))].sort().map(l => `<option value="${esc(l)}">`).join("");
 
@@ -57,17 +61,17 @@
     const q = $("q").value.trim().toLowerCase(), emp = $("emp").value, loc = $("loc").value.trim().toLowerCase(), md = +$("days").value;
     // the shortlist shows every starred posting (any role, and ones since removed); other views show open postings
     const base = view === "short" ? allRows.filter(r => stars.has(r.posting_id)) : rows;
-    let out = base.filter(r => (view !== "role" || r.in_role) && (!emp || r.employer === emp) && (!loc || r.location.toLowerCase().includes(loc)) &&
+    let out = base.filter(r => (view !== "role" || r.in_role) && (view !== "match" || r.pref.ok) && (!emp || r.employer === emp) && (!loc || r.location.toLowerCase().includes(loc)) &&
       (view === "short" || r.daysOpen >= md) && (!q || r.title.toLowerCase().includes(q)));
     $("shortN").textContent = stars.size;
     out.sort((a, b) => a.first_seen === b.first_seen ? (a.posting_id < b.posting_id ? -1 : 1) : (a.first_seen < b.first_seen ? -1 : 1));
     if ($("sort").value === "new") out.reverse();
     $("count").textContent = `${out.length.toLocaleString("en-US")} posting${out.length === 1 ? "" : "s"}`;
     $("list").innerHTML = out.length ? `<ul class="postings">` + out.slice(0, shown).map(r => `<li><button class="star ${stars.has(r.posting_id) ? "on" : ""}" data-id="${esc(r.posting_id)}" aria-label="Save to shortlist" aria-pressed="${stars.has(r.posting_id)}">${stars.has(r.posting_id) ? "★" : "☆"}</button>
-      <div class="main"><div class="title">${esc(r.title || "(untitled)")}</div><div class="small muted">${esc(r.employer)} · ${esc(r.location || "no location")}${r.department ? " · " + esc(r.department) : ""}</div>
+      <div class="main"><div class="title">${esc(r.title || "(untitled)")}</div><div class="small muted">${esc(r.employer)} · ${esc(r.location || "no location")}${r.department ? " · " + esc(r.department) : ""}${view === "match" && r.pref.ok ? " " + r.pref.why.map(w => `<span class="pill">${esc(w)}</span>`).join("") : ""}</div>
       <div class="small muted">First seen ${r.first_seen}${r.first_run ? " (already open)" : ""} · ${r.status === "removed" ? '<span class="pill">Removed ' + r.removed_date + "</span>" : r.daysOpen + " day" + (r.daysOpen === 1 ? "" : "s") + " open"}</div>
       ${facts(r.posting_id)}</div>
-      <a class="apply" href="${esc(r.url)}" target="_blank" rel="noopener">Apply</a></li>`).join("") + `</ul>` : `<div class="empty">${view === "short" ? "Your shortlist is empty. Tap ☆ on a posting to save it here." : "No postings match." + (view === "role" ? " Try “All postings”." : "")}</div>`;
+      <a class="apply" href="${esc(r.url)}" target="_blank" rel="noopener">Apply</a></li>`).join("") + `</ul>` : `<div class="empty">${view === "short" ? "Your shortlist is empty. Tap ☆ on a posting to save it here." : (view === "match" ? "No postings match your preferences right now. New ones are checked after every daily run." : "No postings match." + (view === "role" ? " Try “All Postings”." : ""))}</div>`;
     $("more").hidden = out.length <= shown;
   }
   $("list").addEventListener("click", e => {
@@ -104,7 +108,7 @@
     catch (e) { $("code").value = code; $("code").select(); say("Copy the code from the box above."); }
   });
 
-  const tabs = [["scopeRole", "role"], ["scopeAll", "all"], ["scopeShort", "short"]];
+  const tabs = [["scopeRole", "role"], ["scopeAll", "all"], ["scopeMatch", "match"], ["scopeShort", "short"]];
   function setView(v) { view = v; tabs.forEach(([i, w]) => $(i).setAttribute("aria-pressed", w === v)); shown = 100; render(); }
   tabs.forEach(([id, v]) => $(id).addEventListener("click", () => setView(v)));
   render();
