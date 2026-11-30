@@ -45,6 +45,18 @@ def test_salary_ignores_bonuses_and_company_revenue():
     assert salary_of("greenhouse", {}, "Pay range: $23.00 - $27.00 per hour.") == "$23.00 - $27.00"
 
 
+def test_salary_ignores_benefit_caps_but_keeps_single_pay_figures():
+    assert salary_of("greenhouse", {}, "Fertility HRA (up to $10,000 per year). Group retirement plan.") == ""
+    assert salary_of("greenhouse", {}, "Starting Salary: $94,000 annually.") == "$94,000"
+    assert salary_of("greenhouse", {}, "Starting On Target Earnings: $137,500 annually.") == "$137,500"
+
+
+def test_salary_range_on_its_own_line_uses_the_line_above():
+    text = "Below we list the base salary range for this position.\nNew York City: $120,000 - $135,000\nThis job may also earn a bonus."
+    assert salary_of("greenhouse", {}, text) == "$120,000 - $135,000"
+    assert salary_of("greenhouse", {}, "We raised $500 million.\nOur offices: $30 - $40 coffee budget.") == ""
+
+
 def test_degree_levels_and_not_required():
     assert degree_of("A Bachelor's or Master's degree is required.") == "Master's or Bachelor's degree"
     assert degree_of("PhD in statistics.") == "PhD"

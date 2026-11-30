@@ -67,6 +67,12 @@ ul.postings .main{flex:1;min-width:0}.title{font-weight:600;color:var(--navy)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 18px;margin-top:6px;font-size:.84rem}
 .facts div{min-width:0}.facts dt{display:inline;color:var(--muted);font-weight:500}.facts dd{display:inline;margin:0;color:var(--navy);font-weight:600}
 .facts dd.nl{color:var(--muted);font-weight:400;font-style:italic}
+/* import / export shortlist */
+.share{max-width:640px;margin:14px auto 0;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:10px 16px}
+.share summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.share textarea{width:100%;font:inherit;font-size:.85rem;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;resize:vertical}
+.share .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+button.btn.ghost{background:#fff;color:var(--teal-dark);box-shadow:inset 0 0 0 2px var(--teal)}
 /* browse controls */
 .toolbar{display:flex;justify-content:center;margin:26px 0 8px}
 .seg{display:inline-flex;border-radius:99px;overflow:hidden;box-shadow:var(--shadow);background:#fff;flex-wrap:wrap}

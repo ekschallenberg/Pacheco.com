@@ -54,7 +54,8 @@ SALARY_RE = re.compile(rf"{_AMT}(?:\s?(?:-|–|—|to|and)\s?(?:{_CUR}\s?)?(?:{_
 _SAL_CONTEXT = re.compile(r"salary|compensation|pay\b|base\b|range|annual|per year|a year|/\s?yr|/\s?hr|per hour|hourly|OTE|wage|cash", re.I)
 
 
-_NOT_PAY = re.compile(r"bonus|relocat|stipend|reimburs|401|budget|allowance|equity|stock|fund\b|grant|benefit|sign-on|signing|wellness|learning|per diem", re.I)
+_NOT_PAY = re.compile(r"bonus|relocat|stipend|reimburs|401|budget|allowance|equity|stock|fund\b|grant|benefit|sign-on|signing|wellness|learning|per diem|"
+    r"\bhra\b|fertility|insurance|coverage|\bhsa\b|\bfsa\b|childcare|adoption|surrogacy|tuition|lifetime|medical|dental|vision|pension|up to \$", re.I)
 
 
 def _money(value, currency):
@@ -85,14 +86,17 @@ def salary_of(ats, job, text) -> str:
     if found:
         return found
     seen = []
+    previous = ""
     for sentence in _sentences(text):
-        if not _SAL_CONTEXT.search(sentence) or _NOT_PAY.search(sentence):
+        before, previous = previous, sentence
+        # a range on its own line ("New York City: $120,000 - $135,000") takes its context from the line above
+        if not (_SAL_CONTEXT.search(sentence) or _SAL_CONTEXT.search(before)) or _NOT_PAY.search(sentence):
             continue
         for m in SALARY_RE.finditer(sentence):
             value = re.sub(r"\s+", " ", m.group(0)).strip()
             is_range = bool(re.search(r"\d\s?[kK]?\s?(?:-|–|—|to|and)\s?(?:" + _CUR + r"\s?)?\d", value))
             # a single amount only counts when the sentence says it is pay
-            if not is_range and not re.search(r"salary|base pay|annual|per year|a year|hourly|per hour|/\s?hr", sentence, re.I):
+            if not is_range and not re.search(r"salary|base pay|hourly|per hour|/\s?hr|target earnings|\bOTE\b", sentence + " " + before, re.I):
                 continue
             if value not in seen:
                 seen.append(value)

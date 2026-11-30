@@ -28,7 +28,7 @@ def _s(ats, token, employer):
     return Source(f"{ats}-{token}", ats, employer, token)
 
 
-# 16 employers. No board returns more than 5,000 postings, so no search term is needed.
+# 17 employers. No board returns more than 5,000 postings, so no search term is needed.
 SOURCES = [
     _s("greenhouse", "stripe", "Stripe"),
     _s("greenhouse", "robinhood", "Robinhood"),
@@ -41,6 +41,7 @@ SOURCES = [
     _s("greenhouse", "block", "Block"),
     _s("greenhouse", "toast", "Toast"),
     _s("greenhouse", "gusto", "Gusto"),
+    _s("greenhouse", "betterment", "Betterment"),  # wealth management (robo-advisor)
     _s("lever", "palantir", "Palantir"),
     _s("lever", "spotify", "Spotify"),
     _s("ashby", "ramp", "Ramp"),
