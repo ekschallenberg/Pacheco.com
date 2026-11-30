@@ -62,7 +62,7 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 | `jobwatcher/issues.py` | Opens/updates the daily GitHub Issue and closes older ones |
 | `jobwatcher/pipeline.py` | The daily run |
 | `jobwatcher/paths.py` | Fixed data paths |
-| `tests/` | pytest suite: conversion per source, title rule, first/last-seen and removed logic, posting highlights, pipeline and status |
+| `tests/` | pytest suite: conversion per source, title rule, first/last-seen and removed logic, posting highlights, the preferences rules (run under Node), pipeline and status |
 | `.github/workflows/daily.yml` | Runs the pipeline once a day and commits the data |
 | `.github/workflows/tests.yml` | Runs pytest on every push |
 | `data/raw/<date>/<source>.json.gz` | What each source returned, compressed |
@@ -74,6 +74,7 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 | `market.html` | Market page: six sections, each computed in the browser from the history file |
 | `assets/app.js` | Shared navigation, the new-postings ticker, data loading, CSV parsing, service worker registration |
 | `assets/market.js` | The Market calculations |
+| `assets/preferences.js` | The rules behind the Browse page's **Matches My Preferences** tab (places, field, level, salary floor) |
 | `assets/charts.js` | Inline SVG charts |
 | `assets/style.css` | Shared fonts and colors |
 | `assets/icon-192.png`, `assets/icon-512.png` | App icons |
@@ -84,6 +85,10 @@ This reads only `data/raw/` (no network) and writes `data/history.csv`; running 
 
 - **Ticker:** a scrolling row under the page buttons on every page lists postings first seen in the last 7 days (newest first, first-run postings excluded). It pauses on hover and stops moving for visitors who prefer reduced motion.
 - **Highlights:** each posting on the Browse page shows Salary, Degree, Language and Experience under the first-seen line. They are read from the description the job board returned (Greenhouse is requested with `content=true` so descriptions are included); Lever and Ashby pay fields are used first when present. An item the board does not state shows **Not Listed**. Salary is a pay range or hourly/annual pay (bonuses, relocation and funding amounts are ignored); degree is the level and field named; language needs a fluency cue; experience is years of work experience with the field when stated. The rules are in `jobwatcher/details.py` and are rebuilt from the raw files by `python -m jobwatcher.build`.
+
+## Matches My Preferences
+
+The Browse page has a **Matches My Preferences** tab. It applies the plain rules in `assets/preferences.js` in the browser every time the page loads, so new postings are checked automatically after each daily run. The rules: an office or hybrid role in New York, Chicago or Europe (roles that are only "Remote" never match); a finance title (wealth management is a favorite and is not filtered by the "not these jobs" list); early career (no senior, director or lead titles, and nothing that asks for more than 3 years of experience); no required language other than English; and pay of at least $70,000 a year when a salary is listed (hourly pay and unlisted pay are not filtered). Each match shows the place and early-career labels. The rules look at titles, locations and the highlights in `data/details.json`, so they are a first pass, not a read of the whole description. Edit the settings at the top of `assets/preferences.js` to change what matches.
 
 ## Shortlist import and export
 
