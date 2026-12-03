@@ -1,25 +1,25 @@
 {
-  "run_time": "2026-12-02 09:02:05",
+  "run_time": "2026-12-03 13:27:55",
   "first_run_date": "2026-11-10",
-  "days_with_success": 23,
-  "open": 4186,
-  "new_today": 100,
-  "removed_today": 98,
+  "days_with_success": 24,
+  "open": 4153,
+  "new_today": 55,
+  "removed_today": 94,
   "sources": [
     {
       "name": "greenhouse-stripe",
       "ok": true,
-      "count": 764
+      "count": 758
     },
     {
       "name": "greenhouse-robinhood",
       "ok": true,
-      "count": 178
+      "count": 180
     },
     {
       "name": "greenhouse-coinbase",
       "ok": true,
-      "count": 260
+      "count": 258
     },
     {
       "name": "greenhouse-affirm",
@@ -29,37 +29,37 @@
     {
       "name": "greenhouse-brex",
       "ok": true,
-      "count": 271
+      "count": 274
     },
     {
       "name": "greenhouse-databricks",
       "ok": true,
-      "count": 883
+      "count": 872
     },
     {
       "name": "greenhouse-sofi",
       "ok": true,
-      "count": 61
+      "count": 58
     },
     {
       "name": "greenhouse-chime",
       "ok": true,
-      "count": 79
+      "count": 76
     },
     {
       "name": "greenhouse-block",
       "ok": true,
-      "count": 180
+      "count": 177
     },
     {
       "name": "greenhouse-toast",
       "ok": true,
-      "count": 282
+      "count": 280
     },
     {
       "name": "greenhouse-gusto",
       "ok": true,
-      "count": 81
+      "count": 82
     },
     {
       "name": "greenhouse-betterment",
@@ -69,27 +69,27 @@
     {
       "name": "lever-palantir",
       "ok": true,
-      "count": 302
+      "count": 304
     },
     {
       "name": "lever-spotify",
       "ok": true,
-      "count": 104
+      "count": 102
     },
     {
       "name": "ashby-ramp",
       "ok": true,
-      "count": 181
+      "count": 175
     },
     {
       "name": "ashby-notion",
       "ok": true,
-      "count": 180
+      "count": 178
     },
     {
       "name": "ashby-plaid",
       "ok": true,
-      "count": 142
+      "count": 141
     }
   ]
 }
