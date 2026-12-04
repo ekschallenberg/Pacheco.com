@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-03 13:27:55",
+  "run_time": "2026-12-04 19:43:26",
   "first_run_date": "2026-11-10",
-  "days_with_success": 24,
-  "open": 4153,
-  "new_today": 55,
-  "removed_today": 94,
+  "days_with_success": 25,
+  "open": 4143,
+  "new_today": 118,
+  "removed_today": 142,
   "sources": [
     {
       "name": "greenhouse-stripe",
       "ok": true,
-      "count": 758
+      "count": 751
     },
     {
       "name": "greenhouse-robinhood",
@@ -19,22 +19,22 @@
     {
       "name": "greenhouse-coinbase",
       "ok": true,
-      "count": 258
+      "count": 261
     },
     {
       "name": "greenhouse-affirm",
       "ok": true,
-      "count": 217
+      "count": 225
     },
     {
       "name": "greenhouse-brex",
       "ok": true,
-      "count": 274
+      "count": 259
     },
     {
       "name": "greenhouse-databricks",
       "ok": true,
-      "count": 872
+      "count": 847
     },
     {
       "name": "greenhouse-sofi",
@@ -44,47 +44,47 @@
     {
       "name": "greenhouse-chime",
       "ok": true,
-      "count": 76
+      "count": 77
     },
     {
       "name": "greenhouse-block",
       "ok": true,
-      "count": 177
+      "count": 181
     },
     {
       "name": "greenhouse-toast",
       "ok": true,
-      "count": 280
+      "count": 295
     },
     {
       "name": "greenhouse-gusto",
       "ok": true,
-      "count": 82
+      "count": 83
     },
     {
       "name": "greenhouse-betterment",
       "ok": true,
-      "count": 21
+      "count": 20
     },
     {
       "name": "lever-palantir",
       "ok": true,
-      "count": 304
+      "count": 302
     },
     {
       "name": "lever-spotify",
       "ok": true,
-      "count": 102
+      "count": 110
     },
     {
       "name": "ashby-ramp",
       "ok": true,
-      "count": 175
+      "count": 177
     },
     {
       "name": "ashby-notion",
       "ok": true,
-      "count": 178
+      "count": 176
     },
     {
       "name": "ashby-plaid",
