@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-12 04:12:51",
+  "run_time": "2026-12-13 02:55:50",
   "first_run_date": "2026-11-10",
-  "days_with_success": 31,
-  "open": 3971,
-  "new_today": 61,
-  "removed_today": 84,
+  "days_with_success": 32,
+  "open": 3972,
+  "new_today": 3,
+  "removed_today": 2,
   "sources": [
     {
       "name": "greenhouse-stripe",
       "ok": true,
-      "count": 733
+      "count": 732
     },
     {
       "name": "greenhouse-robinhood",
@@ -19,7 +19,7 @@
     {
       "name": "greenhouse-coinbase",
       "ok": true,
-      "count": 243
+      "count": 245
     },
     {
       "name": "greenhouse-affirm",
