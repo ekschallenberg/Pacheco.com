@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-19 15:54:31",
+  "run_time": "2026-12-20 16:09:49",
   "first_run_date": "2026-11-10",
-  "days_with_success": 38,
-  "open": 3949,
-  "new_today": 71,
-  "removed_today": 58,
+  "days_with_success": 39,
+  "open": 3947,
+  "new_today": 0,
+  "removed_today": 3,
   "sources": [
     {
       "name": "greenhouse-stripe",
@@ -14,7 +14,7 @@
     {
       "name": "greenhouse-robinhood",
       "ok": true,
-      "count": 214
+      "count": 215
     },
     {
       "name": "greenhouse-coinbase",
@@ -24,7 +24,7 @@
     {
       "name": "greenhouse-affirm",
       "ok": true,
-      "count": 219
+      "count": 218
     },
     {
       "name": "greenhouse-brex",
@@ -34,7 +34,7 @@
     {
       "name": "greenhouse-databricks",
       "ok": true,
-      "count": 745
+      "count": 744
     },
     {
       "name": "greenhouse-sofi",
@@ -84,7 +84,7 @@
     {
       "name": "ashby-notion",
       "ok": true,
-      "count": 173
+      "count": 172
     },
     {
       "name": "ashby-plaid",
