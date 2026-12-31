@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-30 18:27:19",
+  "run_time": "2026-12-31 18:46:37",
   "first_run_date": "2026-11-10",
-  "days_with_success": 49,
-  "open": 3815,
-  "new_today": 16,
-  "removed_today": 29,
+  "days_with_success": 50,
+  "open": 3801,
+  "new_today": 7,
+  "removed_today": 22,
   "sources": [
     {
       "name": "greenhouse-stripe",
       "ok": true,
-      "count": 720
+      "count": 717
     },
     {
       "name": "greenhouse-robinhood",
       "ok": true,
-      "count": 218
+      "count": 215
     },
     {
       "name": "greenhouse-coinbase",
@@ -24,7 +24,7 @@
     {
       "name": "greenhouse-affirm",
       "ok": true,
-      "count": 197
+      "count": 194
     },
     {
       "name": "greenhouse-brex",
@@ -34,7 +34,7 @@
     {
       "name": "greenhouse-databricks",
       "ok": true,
-      "count": 683
+      "count": 682
     },
     {
       "name": "greenhouse-sofi",
@@ -49,12 +49,12 @@
     {
       "name": "greenhouse-block",
       "ok": true,
-      "count": 172
+      "count": 173
     },
     {
       "name": "greenhouse-toast",
       "ok": true,
-      "count": 291
+      "count": 287
     },
     {
       "name": "greenhouse-gusto",
@@ -79,7 +79,7 @@
     {
       "name": "ashby-ramp",
       "ok": true,
-      "count": 176
+      "count": 175
     },
     {
       "name": "ashby-notion",
